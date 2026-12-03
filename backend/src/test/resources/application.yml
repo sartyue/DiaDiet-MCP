@@ -1,0 +1,19 @@
+# 测试专用：只覆盖数据源，其余必须与主配置同名保持一致。
+# 注意 src/test/resources/application.yml 会遮蔽 src/main/resources/application.yml，
+# 所以 main 里那些"决定行为"的开关（尤其是 jackson 的 SNAKE_CASE）要在这里重复一遍，
+# 否则 ParityTest 里的 height_cm 会映射不上 heightCm，一堆字段变 null。
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  mvc:
+    problemdetails:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:diadiet-test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false

@@ -1,0 +1,2178 @@
+{
+ "generated_at": "2026-11-02T13:31:24.551Z",
+ "note": "由 experiments/export-parity.js 从前端算法导出，供 Java 后端对拍使用",
+ "guide": "CDS-2024",
+ "food_count": 90,
+ "cases": [
+  {
+   "name": "正常年轻男性",
+   "input": {
+    "age": 28,
+    "sex": "male",
+    "height_cm": 175,
+    "weight_kg": 68,
+    "activity": "moderate",
+    "fpg": 5.2,
+    "hba1c": 5.4,
+    "waist": 80
+   },
+   "expected": {
+    "profile": {
+     "bmi": 22.2,
+     "height_cm": 175,
+     "weight_kg": 68
+    },
+    "report": {
+     "risk_level": "低风险",
+     "glycemic_risk": "低风险",
+     "metabolic_risk": "低风险",
+     "diet_risk_level": "低风险",
+     "triggered_rules": []
+    },
+    "goals": {
+     "bmr": 1639,
+     "tdee": 2540,
+     "target_kcal": 2540,
+     "carbs_g": 330,
+     "protein_g": 114,
+     "fat_g": 85,
+     "fiber_g": 36,
+     "sodium_mg": 2000,
+     "sfa_g": 28,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 762,
+      "lunch": 1016,
+      "dinner": 762
+     }
+    },
+    "excluded_count": 13,
+    "totals": {
+     "kcal": 2538.2,
+     "carbs": 335.6,
+     "protein": 116.1,
+     "fat": 84.5,
+     "fiber": 41.4,
+     "sodium": 1660,
+     "sfa": 16.9,
+     "chol": 107
+    },
+    "weighted_gi": 45.4,
+    "daily_gl": 152.4,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 2538
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 336
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 116
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 84
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 41
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1660
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 17
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 107
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 45.4
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "高负荷",
+      "actual": 152.4
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "藜麦",
+       "portion_g": 165
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 295
+      },
+      {
+       "name": "桃子",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 10
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.2
+      }
+     ],
+     "lunch": [
+      {
+       "name": "燕麦片",
+       "portion_g": 120
+      },
+      {
+       "name": "黄豆",
+       "portion_g": 45
+      },
+      {
+       "name": "洋葱",
+       "portion_g": 225
+      },
+      {
+       "name": "植物油",
+       "portion_g": 10
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.2
+      }
+     ],
+     "dinner": [
+      {
+       "name": "藜麦",
+       "portion_g": 110
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 105
+      },
+      {
+       "name": "西兰花",
+       "portion_g": 220
+      },
+      {
+       "name": "植物油",
+       "portion_g": 10
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "空腹血糖受损（前期）",
+   "input": {
+    "age": 52,
+    "sex": "male",
+    "height_cm": 172,
+    "weight_kg": 78,
+    "activity": "light",
+    "fpg": 6.4,
+    "hba1c": 5.9,
+    "waist": 92
+   },
+   "expected": {
+    "profile": {
+     "bmi": 26.4,
+     "height_cm": 172,
+     "weight_kg": 78
+    },
+    "report": {
+     "risk_level": "中风险",
+     "glycemic_risk": "中风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "PRE-01",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1600,
+     "tdee": 2200,
+     "target_kcal": 1700,
+     "carbs_g": 221,
+     "protein_g": 76,
+     "fat_g": 57,
+     "fiber_g": 24,
+     "sodium_mg": 2000,
+     "sfa_g": 19,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 510,
+      "lunch": 680,
+      "dinner": 510
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1699.9,
+     "carbs": 235.4,
+     "protein": 75.7,
+     "fat": 55.8,
+     "fiber": 24,
+     "sodium": 1660,
+     "sfa": 10.7,
+     "chol": 168
+    },
+    "weighted_gi": 52.3,
+    "daily_gl": 121.4,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1700
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 235
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 76
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 56
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 24
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1660
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 11
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 168
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 52.3
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "高负荷",
+      "actual": 121.4
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "全麦面包",
+       "portion_g": 105
+      },
+      {
+       "name": "无糖豆奶",
+       "portion_g": 295
+      },
+      {
+       "name": "梨",
+       "portion_g": 210
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ],
+     "lunch": [
+      {
+       "name": "荞麦面条",
+       "portion_g": 110
+      },
+      {
+       "name": "带鱼",
+       "portion_g": 110
+      },
+      {
+       "name": "苦瓜",
+       "portion_g": 225
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ],
+     "dinner": [
+      {
+       "name": "意大利面",
+       "portion_g": 80
+      },
+      {
+       "name": "鸡腿肉",
+       "portion_g": 80
+      },
+      {
+       "name": "冬瓜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "新诊断（FPG 达切点）",
+   "input": {
+    "age": 45,
+    "sex": "male",
+    "height_cm": 170,
+    "weight_kg": 85,
+    "activity": "light",
+    "fpg": 7.4,
+    "ogtt_2h": 12,
+    "hba1c": 7.1,
+    "waist": 96
+   },
+   "expected": {
+    "profile": {
+     "bmi": 29.4,
+     "height_cm": 170,
+     "weight_kg": 85
+    },
+    "report": {
+     "risk_level": "高风险",
+     "glycemic_risk": "高风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "DM-01",
+      "DM-02",
+      "DM-03",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1692,
+     "tdee": 2327,
+     "target_kcal": 1827,
+     "carbs_g": 238,
+     "protein_g": 82,
+     "fat_g": 61,
+     "fiber_g": 26,
+     "sodium_mg": 2000,
+     "sfa_g": 20,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 548,
+      "lunch": 731,
+      "dinner": 548
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1798.4,
+     "carbs": 238.2,
+     "protein": 85.7,
+     "fat": 61,
+     "fiber": 27.4,
+     "sodium": 1617,
+     "sfa": 13.7,
+     "chol": 84
+    },
+    "weighted_gi": 42.9,
+    "daily_gl": 102.3,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1798
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 238
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 86
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 61
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 27
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1617
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 14
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 84
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 42.9
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 102.3
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "藜麦",
+       "portion_g": 65
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 300
+      },
+      {
+       "name": "梨",
+       "portion_g": 170
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ],
+     "lunch": [
+      {
+       "name": "意大利面",
+       "portion_g": 110
+      },
+      {
+       "name": "豆腐",
+       "portion_g": 240
+      },
+      {
+       "name": "木耳(水发)",
+       "portion_g": 240
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ],
+     "dinner": [
+      {
+       "name": "山药",
+       "portion_g": 400
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 65
+      },
+      {
+       "name": "西兰花",
+       "portion_g": 245
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "OGTT 11.1 精确切点",
+   "input": {
+    "age": 50,
+    "sex": "female",
+    "height_cm": 160,
+    "weight_kg": 62,
+    "activity": "light",
+    "ogtt_2h": 11.1,
+    "waist": 84
+   },
+   "expected": {
+    "profile": {
+     "bmi": 24.2,
+     "height_cm": 160,
+     "weight_kg": 62
+    },
+    "report": {
+     "risk_level": "高风险",
+     "glycemic_risk": "高风险",
+     "metabolic_risk": "中风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "DM-02",
+      "BMI-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1209,
+     "tdee": 1662,
+     "target_kcal": 1200,
+     "carbs_g": 156,
+     "protein_g": 54,
+     "fat_g": 40,
+     "fiber_g": 20,
+     "sodium_mg": 2000,
+     "sfa_g": 13,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 360,
+      "lunch": 480,
+      "dinner": 360
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1181.8,
+     "carbs": 156.5,
+     "protein": 53.9,
+     "fat": 40.2,
+     "fiber": 20.9,
+     "sodium": 1691,
+     "sfa": 8.9,
+     "chol": 82
+    },
+    "weighted_gi": 51.3,
+    "daily_gl": 80.2,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1182
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 156
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 54
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 40
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 21
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1691
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 9
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 82
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 51.3
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 80.2
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "全麦面包",
+       "portion_g": 70
+      },
+      {
+       "name": "无糖酸奶",
+       "portion_g": 130
+      },
+      {
+       "name": "梨",
+       "portion_g": 90
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.6
+      }
+     ],
+     "lunch": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 240
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 55
+      },
+      {
+       "name": "芹菜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.6
+      }
+     ],
+     "dinner": [
+      {
+       "name": "黑米",
+       "portion_g": 50
+      },
+      {
+       "name": "羊肉(瘦)",
+       "portion_g": 55
+      },
+      {
+       "name": "白菜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "HbA1c 6.5 精确切点",
+   "input": {
+    "age": 58,
+    "sex": "female",
+    "height_cm": 158,
+    "weight_kg": 66,
+    "activity": "sedentary",
+    "hba1c": 6.5,
+    "waist": 88
+   },
+   "expected": {
+    "profile": {
+     "bmi": 26.4,
+     "height_cm": 158,
+     "weight_kg": 66
+    },
+    "report": {
+     "risk_level": "高风险",
+     "glycemic_risk": "高风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "DM-03",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1196,
+     "tdee": 1436,
+     "target_kcal": 1200,
+     "carbs_g": 156,
+     "protein_g": 54,
+     "fat_g": 40,
+     "fiber_g": 20,
+     "sodium_mg": 2000,
+     "sfa_g": 13,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 360,
+      "lunch": 480,
+      "dinner": 360
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1196,
+     "carbs": 156.6,
+     "protein": 54,
+     "fat": 40.5,
+     "fiber": 20,
+     "sodium": 1655,
+     "sfa": 8.4,
+     "chol": 161
+    },
+    "weighted_gi": 53.3,
+    "daily_gl": 82.5,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1196
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 157
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 54
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 41
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 20
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1655
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 8
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 161
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 53.3
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 82.5
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "燕麦片",
+       "portion_g": 50
+      },
+      {
+       "name": "无糖酸奶",
+       "portion_g": 125
+      },
+      {
+       "name": "蓝莓",
+       "portion_g": 70
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.5
+      }
+     ],
+     "lunch": [
+      {
+       "name": "全麦面包",
+       "portion_g": 110
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 50
+      },
+      {
+       "name": "洋葱",
+       "portion_g": 135
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.5
+      }
+     ],
+     "dinner": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 170
+      },
+      {
+       "name": "虾仁",
+       "portion_g": 60
+      },
+      {
+       "name": "芹菜",
+       "portion_g": 240
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "随机血糖 11.1 有症状",
+   "input": {
+    "age": 40,
+    "sex": "male",
+    "height_cm": 168,
+    "weight_kg": 70,
+    "activity": "light",
+    "random_glucose": 11.1,
+    "symptoms": true,
+    "waist": 86
+   },
+   "expected": {
+    "profile": {
+     "bmi": 24.8,
+     "height_cm": 168,
+     "weight_kg": 70
+    },
+    "report": {
+     "risk_level": "高风险",
+     "glycemic_risk": "高风险",
+     "metabolic_risk": "中风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "DM-04",
+      "BMI-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1555,
+     "tdee": 2138,
+     "target_kcal": 1638,
+     "carbs_g": 212,
+     "protein_g": 74,
+     "fat_g": 55,
+     "fiber_g": 23,
+     "sodium_mg": 2000,
+     "sfa_g": 18,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 491,
+      "lunch": 655,
+      "dinner": 491
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1630.5,
+     "carbs": 215.1,
+     "protein": 75.1,
+     "fat": 54.8,
+     "fiber": 23.6,
+     "sodium": 1619,
+     "sfa": 11.8,
+     "chol": 135
+    },
+    "weighted_gi": 50.4,
+    "daily_gl": 108,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1631
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 215
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 75
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 55
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 24
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1619
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 12
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 135
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 50.4
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 108
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "燕麦片",
+       "portion_g": 80
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 130
+      },
+      {
+       "name": "蓝莓",
+       "portion_g": 105
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ],
+     "lunch": [
+      {
+       "name": "黑米",
+       "portion_g": 100
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 100
+      },
+      {
+       "name": "茄子",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ],
+     "dinner": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 230
+      },
+      {
+       "name": "猪里脊",
+       "portion_g": 70
+      },
+      {
+       "name": "芹菜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "随机血糖 11.1 无症状（只提示）",
+   "input": {
+    "age": 40,
+    "sex": "male",
+    "height_cm": 168,
+    "weight_kg": 70,
+    "activity": "light",
+    "random_glucose": 11.1,
+    "symptoms": false,
+    "waist": 86
+   },
+   "expected": {
+    "profile": {
+     "bmi": 24.8,
+     "height_cm": 168,
+     "weight_kg": 70
+    },
+    "report": {
+     "risk_level": "低风险",
+     "glycemic_risk": "低风险",
+     "metabolic_risk": "中风险",
+     "diet_risk_level": "中风险",
+     "triggered_rules": [
+      "RG-01",
+      "BMI-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1555,
+     "tdee": 2138,
+     "target_kcal": 1638,
+     "carbs_g": 212,
+     "protein_g": 74,
+     "fat_g": 55,
+     "fiber_g": 23,
+     "sodium_mg": 2000,
+     "sfa_g": 18,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 491,
+      "lunch": 655,
+      "dinner": 491
+     }
+    },
+    "excluded_count": 16,
+    "totals": {
+     "kcal": 1630.5,
+     "carbs": 215.1,
+     "protein": 75.1,
+     "fat": 54.8,
+     "fiber": 23.6,
+     "sodium": 1619,
+     "sfa": 11.8,
+     "chol": 135
+    },
+    "weighted_gi": 50.4,
+    "daily_gl": 108,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1631
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 215
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 75
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 55
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 24
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1619
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 12
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 135
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 50.4
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 108
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "燕麦片",
+       "portion_g": 80
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 130
+      },
+      {
+       "name": "蓝莓",
+       "portion_g": 105
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ],
+     "lunch": [
+      {
+       "name": "黑米",
+       "portion_g": 100
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 100
+      },
+      {
+       "name": "茄子",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ],
+     "dinner": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 230
+      },
+      {
+       "name": "猪里脊",
+       "portion_g": 70
+      },
+      {
+       "name": "芹菜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "血糖正常但肥胖（代谢维度拉高饮食限制）",
+   "input": {
+    "age": 33,
+    "sex": "male",
+    "height_cm": 175,
+    "weight_kg": 98,
+    "activity": "sedentary",
+    "fpg": 5.3,
+    "hba1c": 5.5,
+    "waist": 104
+   },
+   "expected": {
+    "profile": {
+     "bmi": 32,
+     "height_cm": 175,
+     "weight_kg": 98
+    },
+    "report": {
+     "risk_level": "低风险",
+     "glycemic_risk": "低风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1914,
+     "tdee": 2296,
+     "target_kcal": 1796,
+     "carbs_g": 233,
+     "protein_g": 81,
+     "fat_g": 60,
+     "fiber_g": 25,
+     "sodium_mg": 2000,
+     "sfa_g": 20,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 539,
+      "lunch": 718,
+      "dinner": 539
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1789.6,
+     "carbs": 262.7,
+     "protein": 81.1,
+     "fat": 50.4,
+     "fiber": 25,
+     "sodium": 1667,
+     "sfa": 12.8,
+     "chol": 162
+    },
+    "weighted_gi": 47.3,
+    "daily_gl": 123.4,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1790
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 263
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 81
+     },
+     {
+      "label": "脂肪",
+      "status": "偏差",
+      "actual": 50
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 25
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1667
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 13
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 162
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 47.3
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "高负荷",
+      "actual": 123.4
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "全麦面包",
+       "portion_g": 105
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 255
+      },
+      {
+       "name": "蓝莓",
+       "portion_g": 165
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ],
+     "lunch": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 335
+      },
+      {
+       "name": "牛肉(瘦)",
+       "portion_g": 120
+      },
+      {
+       "name": "洋葱",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ],
+     "dinner": [
+      {
+       "name": "粉丝",
+       "portion_g": 90
+      },
+      {
+       "name": "羊肉(瘦)",
+       "portion_g": 90
+      },
+      {
+       "name": "白菜",
+       "portion_g": 220
+      },
+      {
+       "name": "植物油",
+       "portion_g": 9
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "空腹血糖 7.4 但未确认空腹",
+   "input": {
+    "age": 47,
+    "sex": "male",
+    "height_cm": 170,
+    "weight_kg": 76,
+    "activity": "light",
+    "fpg": 7.4,
+    "fasting_confirmed": false,
+    "waist": 90
+   },
+   "expected": {
+    "profile": {
+     "bmi": 26.3,
+     "height_cm": 170,
+     "weight_kg": 76
+    },
+    "report": {
+     "risk_level": "低风险",
+     "glycemic_risk": "低风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "FG-01",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1592,
+     "tdee": 2190,
+     "target_kcal": 1690,
+     "carbs_g": 220,
+     "protein_g": 76,
+     "fat_g": 56,
+     "fiber_g": 24,
+     "sodium_mg": 2000,
+     "sfa_g": 19,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 507,
+      "lunch": 676,
+      "dinner": 507
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1674.4,
+     "carbs": 221.7,
+     "protein": 76,
+     "fat": 56.1,
+     "fiber": 24.2,
+     "sodium": 1588,
+     "sfa": 12.7,
+     "chol": 98
+    },
+    "weighted_gi": 46.9,
+    "daily_gl": 102.8,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1674
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 222
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 76
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 56
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 24
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1588
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 13
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 98
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 46.9
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 102.8
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "黑米",
+       "portion_g": 55
+      },
+      {
+       "name": "无糖酸奶",
+       "portion_g": 280
+      },
+      {
+       "name": "芒果",
+       "portion_g": 225
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ],
+     "lunch": [
+      {
+       "name": "藜麦",
+       "portion_g": 110
+      },
+      {
+       "name": "黑豆",
+       "portion_g": 35
+      },
+      {
+       "name": "西兰花",
+       "portion_g": 150
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ],
+     "dinner": [
+      {
+       "name": "燕麦片",
+       "portion_g": 60
+      },
+      {
+       "name": "带鱼",
+       "portion_g": 85
+      },
+      {
+       "name": "洋葱",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "高血压合并（限钠）",
+   "input": {
+    "age": 62,
+    "sex": "female",
+    "height_cm": 158,
+    "weight_kg": 68,
+    "activity": "light",
+    "fpg": 6.8,
+    "hba1c": 6.2,
+    "waist": 90,
+    "htn": true
+   },
+   "expected": {
+    "profile": {
+     "bmi": 27.2,
+     "height_cm": 158,
+     "weight_kg": 68
+    },
+    "report": {
+     "risk_level": "中风险",
+     "glycemic_risk": "中风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "PRE-01",
+      "PRE-03",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1196,
+     "tdee": 1645,
+     "target_kcal": 1200,
+     "carbs_g": 156,
+     "protein_g": 54,
+     "fat_g": 40,
+     "fiber_g": 20,
+     "sodium_mg": 1500,
+     "sfa_g": 13,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 360,
+      "lunch": 480,
+      "dinner": 360
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1199,
+     "carbs": 162.8,
+     "protein": 54.1,
+     "fat": 40.5,
+     "fiber": 20,
+     "sodium": 1163,
+     "sfa": 9.5,
+     "chol": 118
+    },
+    "weighted_gi": 45,
+    "daily_gl": 73.2,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1199
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 163
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 54
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 41
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 20
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1163
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 10
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 118
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 45
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "低负荷",
+      "actual": 73.2
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "藜麦",
+       "portion_g": 45
+      },
+      {
+       "name": "无糖酸奶",
+       "portion_g": 125
+      },
+      {
+       "name": "梨",
+       "portion_g": 135
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.8
+      }
+     ],
+     "lunch": [
+      {
+       "name": "意大利面",
+       "portion_g": 80
+      },
+      {
+       "name": "鸡腿肉",
+       "portion_g": 60
+      },
+      {
+       "name": "香菇",
+       "portion_g": 175
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.8
+      }
+     ],
+     "dinner": [
+      {
+       "name": "山药",
+       "portion_g": 290
+      },
+      {
+       "name": "羊肉(瘦)",
+       "portion_g": 65
+      },
+      {
+       "name": "苦瓜",
+       "portion_g": 155
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "三合并症叠加 + 限嘌呤",
+   "input": {
+    "age": 68,
+    "sex": "male",
+    "height_cm": 168,
+    "weight_kg": 72,
+    "activity": "sedentary",
+    "fpg": 8.2,
+    "hba1c": 8,
+    "waist": 95,
+    "htn": true,
+    "hyperlipid": true,
+    "ckd": true,
+    "limit_purine": true
+   },
+   "expected": {
+    "profile": {
+     "bmi": 25.5,
+     "height_cm": 168,
+     "weight_kg": 72
+    },
+    "report": {
+     "risk_level": "高风险",
+     "glycemic_risk": "高风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "DM-01",
+      "DM-03",
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1435,
+     "tdee": 1722,
+     "target_kcal": 1500,
+     "carbs_g": 204,
+     "protein_g": 58,
+     "fat_g": 50,
+     "fiber_g": 21,
+     "sodium_mg": 1500,
+     "sfa_g": 12,
+     "chol_mg": 200,
+     "meal_kcal": {
+      "breakfast": 450,
+      "lunch": 600,
+      "dinner": 450
+     }
+    },
+    "excluded_count": 23,
+    "totals": {
+     "kcal": 1476.6,
+     "carbs": 206.1,
+     "protein": 58.1,
+     "fat": 50.1,
+     "fiber": 22.1,
+     "sodium": 1285,
+     "sfa": 11.7,
+     "chol": 169
+    },
+    "weighted_gi": 48.1,
+    "daily_gl": 98.1,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1477
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 206
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 58
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 50
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 22
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1285
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 12
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 169
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 48.1
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "中负荷",
+      "actual": 98.1
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "全麦面包",
+       "portion_g": 80
+      },
+      {
+       "name": "牛奶",
+       "portion_g": 200
+      },
+      {
+       "name": "柚子",
+       "portion_g": 175
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.3
+      }
+     ],
+     "lunch": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 310
+      },
+      {
+       "name": "鸡腿肉",
+       "portion_g": 70
+      },
+      {
+       "name": "芹菜",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.3
+      }
+     ],
+     "dinner": [
+      {
+       "name": "黑米",
+       "portion_g": 60
+      },
+      {
+       "name": "鲫鱼",
+       "portion_g": 50
+      },
+      {
+       "name": "洋葱",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 8
+      },
+      {
+       "name": "食盐",
+       "portion_g": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "低能量方案（女性久坐减重）",
+   "input": {
+    "age": 30,
+    "sex": "female",
+    "height_cm": 155,
+    "weight_kg": 72,
+    "activity": "sedentary",
+    "fpg": 5.6,
+    "waist": 88
+   },
+   "expected": {
+    "profile": {
+     "bmi": 30,
+     "height_cm": 155,
+     "weight_kg": 72
+    },
+    "report": {
+     "risk_level": "低风险",
+     "glycemic_risk": "低风险",
+     "metabolic_risk": "高风险",
+     "diet_risk_level": "高风险",
+     "triggered_rules": [
+      "BMI-01",
+      "WC-01"
+     ]
+    },
+    "goals": {
+     "bmr": 1378,
+     "tdee": 1653,
+     "target_kcal": 1200,
+     "carbs_g": 156,
+     "protein_g": 54,
+     "fat_g": 40,
+     "fiber_g": 20,
+     "sodium_mg": 2000,
+     "sfa_g": 13,
+     "chol_mg": 300,
+     "meal_kcal": {
+      "breakfast": 360,
+      "lunch": 480,
+      "dinner": 360
+     }
+    },
+    "excluded_count": 19,
+    "totals": {
+     "kcal": 1178.6,
+     "carbs": 156.1,
+     "protein": 54.3,
+     "fat": 40.3,
+     "fiber": 20.7,
+     "sodium": 1590,
+     "sfa": 8.2,
+     "chol": 97
+    },
+    "weighted_gi": 46.3,
+    "daily_gl": 71.8,
+    "rows": [
+     {
+      "label": "总热量",
+      "status": "达标",
+      "actual": 1179
+     },
+     {
+      "label": "碳水化合物",
+      "status": "达标",
+      "actual": 156
+     },
+     {
+      "label": "蛋白质",
+      "status": "达标",
+      "actual": 54
+     },
+     {
+      "label": "脂肪",
+      "status": "达标",
+      "actual": 40
+     },
+     {
+      "label": "膳食纤维",
+      "status": "达标",
+      "actual": 21
+     },
+     {
+      "label": "钠",
+      "status": "达标",
+      "actual": 1590
+     },
+     {
+      "label": "饱和脂肪",
+      "status": "达标",
+      "actual": 8
+     },
+     {
+      "label": "胆固醇",
+      "status": "参考",
+      "actual": 97
+     },
+     {
+      "label": "加权GI",
+      "status": "达标",
+      "actual": 46.3
+     },
+     {
+      "label": "全天血糖负荷 GL",
+      "status": "低负荷",
+      "actual": 71.8
+     }
+    ],
+    "meals": {
+     "breakfast": [
+      {
+       "name": "全麦面包",
+       "portion_g": 55
+      },
+      {
+       "name": "低脂牛奶",
+       "portion_g": 195
+      },
+      {
+       "name": "苹果",
+       "portion_g": 150
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1
+      }
+     ],
+     "lunch": [
+      {
+       "name": "藜麦",
+       "portion_g": 60
+      },
+      {
+       "name": "猪里脊",
+       "portion_g": 80
+      },
+      {
+       "name": "青椒",
+       "portion_g": 250
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1
+      }
+     ],
+     "dinner": [
+      {
+       "name": "鲜玉米",
+       "portion_g": 170
+      },
+      {
+       "name": "三文鱼",
+       "portion_g": 30
+      },
+      {
+       "name": "茄子",
+       "portion_g": 230
+      },
+      {
+       "name": "植物油",
+       "portion_g": 7
+      },
+      {
+       "name": "食盐",
+       "portion_g": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

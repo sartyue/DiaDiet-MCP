@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-11-02T13:44:27.909Z",
+  "n": 763,
+  "dropped": {
+    "glucoseZero": 5
+  },
+  "trainSize": 534,
+  "testSize": 229,
+  "ruleDm": {
+    "auc": 0.5,
+    "cutpoint_mgdl": 200,
+    "tp": 0,
+    "fp": 0,
+    "tn": 149,
+    "fn": 80,
+    "sens": 0,
+    "spec": 1,
+    "acc": 0.6506550218340611
+  },
+  "ruleIgt": {
+    "auc": 0.6728187919463087,
+    "cutpoint_mgdl": 140,
+    "tp": 40,
+    "fp": 23,
+    "tn": 126,
+    "fn": 40,
+    "sens": 0.5,
+    "spec": 0.8456375838926175,
+    "acc": 0.7248908296943232
+  },
+  "model": {
+    "auc": 0.8115771812080537,
+    "tp": 45,
+    "fp": 23,
+    "tn": 126,
+    "fn": 35,
+    "sens": 0.5625,
+    "spec": 0.8456375838926175,
+    "acc": 0.7467248908296943,
+    "weights": [
+      {
+        "feature": "glucose",
+        "coef": 1.198
+      },
+      {
+        "feature": "bmi",
+        "coef": 0.647
+      },
+      {
+        "feature": "pregnancies",
+        "coef": 0.389
+      },
+      {
+        "feature": "dpf",
+        "coef": 0.377
+      },
+      {
+        "feature": "age",
+        "coef": 0.285
+      },
+      {
+        "feature": "insulin",
+        "coef": -0.148
+      },
+      {
+        "feature": "bp",
+        "coef": -0.139
+      },
+      {
+        "feature": "skin",
+        "coef": 0.063
+      }
+    ],
+    "sensAtSpec90": {
+      "th": 0.6279002036468941,
+      "sens": 0.475,
+      "spec": 0.9060402684563759
+    }
+  },
+  "dual": {
+    "auc": 0.8115771812080537,
+    "tp": 48,
+    "fp": 31,
+    "tn": 118,
+    "fn": 32,
+    "sens": 0.6,
+    "spec": 0.7919463087248322,
+    "acc": 0.7248908296943232
+  }
+}

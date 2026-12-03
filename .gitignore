@@ -1,0 +1,22 @@
+# 依赖与构建产物
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+backend/target/
+backend/data/
+*.log
+
+# 打好的分发包（走 Release，别进仓库）
+*.zip
+server-bundle/
+
+# 本地工作区（含凭据、截图、调试记录）
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 评审/内部文档
+评审意见-*.md

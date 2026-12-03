@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: diadiet-backend
+  jackson:
+    # 与前端保持一致：接口用 snake_case，前端拿到的字段名和本地算法完全一样，
+    # 切换后端时前端不需要改任何取字段的代码
+    property-naming-strategy: SNAKE_CASE
+  mvc:
+    problemdetails:
+      enabled: false
+
+  # 让后端同时托管前端页面：打开 http://127.0.0.1:8080 就是完整应用，
+  # 同源、不用 CORS、不用再单开一个静态服务器。
+  # 打包成 jar 部署时把 deploy_full 放到 jar 同级目录即可；
+  # 目录不存在也不影响 API（只是 / 没有页面）。
+  web:
+    resources:
+      static-locations: classpath:/static/, file:../deploy_full/, file:./deploy_full/
+
+  # 账号库：H2 文件库，第一次启动自动建表。换 MySQL 只改这三行。
+  datasource:
+    url: jdbc:h2:file:./data/diadiet;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+logging:
+  level:
+    root: INFO
+    com.diadiet: DEBUG
