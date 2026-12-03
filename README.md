@@ -8,6 +8,28 @@
 账号 `admin`，口令由部署者通过环境变量 `ADMIN_INIT_PASSWORD` 指定；
 课程演示版本登录页会直接显示 6 位动态口令。
 
+<p align="center">
+  <img src="docs/screenshots/03-meal.png" width="900" alt="一日三餐：每日目标、食谱、营养达标率">
+</p>
+
+---
+
+## 界面
+
+| 管理员登录（口令 + 6 位动态码） | 风险评估：判定依据逐条摊开 |
+|---|---|
+| ![](docs/screenshots/01-login.png) | ![](docs/screenshots/02-risk.png) |
+
+| 一日三餐：目标 / 食谱 / 达标率 | 一周食谱：7×3 的排布与采购清单 |
+|---|---|
+| ![](docs/screenshots/03-meal.png) | ![](docs/screenshots/04-week.png) |
+
+| 手机端（390px 竖屏） | 打印报告（A4 三页，图为第一页） |
+|---|---|
+| ![](docs/screenshots/05-mobile.png) | ![](docs/screenshots/06-report.png) |
+
+报告样张：[打印报告样张.pdf](打印报告样张.pdf)
+
 ---
 
 ## 它做什么
@@ -45,6 +67,7 @@ tests/                  前端单元测试（风险规则、CGM、TOTP）
 lib/load-logic.js       把 index.html 里的逻辑抽出来给测试用
 experiments/            双引擎对拍、消融实验、LLM 路径试验
 tools/                  局域网地址助手、阿里云部署脚本
+docs/screenshots/       README 用的截图
 Dockerfile              一个镜像：后端 + 前端，只暴露 8080
 部署说明.md             本机 / 局域网 / 公网 三种部署方式
 ```
